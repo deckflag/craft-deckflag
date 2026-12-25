@@ -1,0 +1,70 @@
+{% import '_includes/forms.twig' as forms %}
+{% set key = settings.getKeyFor(craft.app.sites.primarySite) %}
+
+{% if not settings.siteKey and canChange %}
+  <div class="pane">
+    <h2>{{ 'Set up the chat'|t('deckflag') }}</h2>
+    <p>{{ 'It takes a few short steps on the Deckflag website. Your team will answer from a Telegram group, so have the Telegram app ready.'|t('deckflag') }}</p>
+    <p>
+      {%- if canReturn -%}
+        {{ 'When you finish, you’ll come back here, and the chat will be on.'|t('deckflag') }}
+      {%- else -%}
+        {{ 'Enter the address of your live site there. When you finish, copy the site key and paste it below.'|t('deckflag') }}
+      {%- endif -%}
+    </p>
+    {# Craft opens links to other sites in a new tab unless told otherwise. #}
+    <p>{{ tag('a', {
+      class: ['btn', 'submit'],
+      href: setupUrl,
+      target: canReturn ? '_self' : '_blank',
+      text: 'Set up the chat'|t('deckflag'),
+    }) }}</p>
+    <p class="light smalltext">{{ 'Not affiliated with Telegram.'|t('deckflag') }}</p>
+  </div>
+  <hr>
+{% elseif settings.isWaitingForEnv %}
+  <p class="warning with-icon">{{ '{name} isn’t set in this environment, so there’s no chat here.'|t('deckflag', { name: settings.siteKey }) }}</p>
+{% elseif key %}
+  {# The plugin doesn't contact the service, so it can't say whether the plan is active. #}
+  <p>{{ 'The chat code is on your site. Visitors see the chat while your free trial or plan is active. [Check your plan]({url})'|t('deckflag', { url: "#{origin}/app/#{key}/settings#plan" })|md(inlineOnly=true) }}</p>
+{% endif %}
+
+{# Without a key the switch would say that the chat is on, and it isn't. #}
+{% if settings.siteKey or not settings.enabled %}
+  {{ forms.lightswitchField({
+    label: 'Show the chat'|t('deckflag'),
+    instructions: 'Turn it off to remove the chat from the site. The key stays here.'|t('deckflag'),
+    id: 'enabled',
+    name: 'enabled',
+    on: settings.enabled,
+  }) }}
+{% endif %}
+
+{{ forms.autosuggestField({
+  label: 'Site key'|t('deckflag'),
+  instructions: 'Copy it from Settings in your [Deckflag dashboard]({url}). The key is public, so it’s fine to keep it in project config.'|t('deckflag', { url: "#{origin}/app" }),
+  id: 'siteKey',
+  name: 'siteKey',
+  value: settings.siteKey,
+  placeholder: 'st_…',
+  suggestEnvVars: true,
+  errors: settings.getErrors('siteKey'),
+}) }}
+
+{% if craft.app.isMultiSite %}
+  <hr>
+  <h2>{{ 'Sites with another address'|t('deckflag') }}</h2>
+  <p>{{ 'One key works at one address and on its subdomains. If a site has a different address, set up the chat for it separately and paste its key here. Empty fields use the key above.'|t('deckflag') }}</p>
+  {% for site in craft.app.sites.allSites|filter(site => not site.primary) %}
+    {{ forms.autosuggestField({
+      label: site.name|t('site'),
+      instructions: site.getBaseUrl(),
+      id: "siteKeys-#{site.uid}",
+      name: "siteKeys[#{site.uid}]",
+      value: settings.siteKeys[site.uid] ?? '',
+      placeholder: 'st_…',
+      suggestEnvVars: true,
+      errors: settings.getErrors("siteKeys.#{site.uid}"),
+    }) }}
+  {% endfor %}
+{% endif %}

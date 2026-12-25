@@ -1,0 +1,48 @@
+{
+  "name": "deckflag/craft-deckflag",
+  "description": "Adds a live chat to your site, answered by people on your team.",
+  "type": "craft-plugin",
+  "keywords": ["craft", "cms", "craftcms", "craft-plugin", "live chat", "chat", "customer support"],
+  "license": "MIT",
+  "homepage": "https://deckflag.com",
+  "authors": [
+    {
+      "name": "Deckflag",
+      "homepage": "https://deckflag.com"
+    }
+  ],
+  "support": {
+    "email": "hello@deckflag.com",
+    "docs": "https://deckflag.com/docs/craft-cms"
+  },
+  "require": {
+    "php": "^8.2",
+    "craftcms/cms": "^5.4.0"
+  },
+  "require-dev": {
+    "craftcms/ecs": "dev-main",
+    "craftcms/phpstan": "dev-main",
+    "phpstan/phpstan": "^2.1"
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "autoload": {
+    "psr-4": {
+      "deckflag\\chat\\": "src/"
+    }
+  },
+  "extra": {
+    "name": "Deckflag",
+    "handle": "deckflag"
+  },
+  "scripts": {
+    "check-cs": "ecs check --ansi",
+    "phpstan": "phpstan --memory-limit=1G"
+  },
+  "config": {
+    "allow-plugins": {
+      "craftcms/plugin-installer": true,
+      "yiisoft/yii2-composer": true
+    }
+  }
+}
