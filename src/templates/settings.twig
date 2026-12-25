@@ -26,7 +26,7 @@
   <p class="warning with-icon">{{ '{name} isn’t set in this environment, so there’s no chat here.'|t('deckflag', { name: settings.siteKey }) }}</p>
 {% elseif key %}
   {# The plugin doesn't contact the service, so it can't say whether the plan is active. #}
-  <p>{{ 'The chat code is on your site. Visitors see the chat while your free trial or plan is active. [Check your plan]({url})'|t('deckflag', { url: "#{origin}/app/#{key}/settings#plan" })|md(inlineOnly=true) }}</p>
+  <p>{{ 'The chat code is on your site. Visitors see the chat while your free month or plan is active. [Check your plan]({url})'|t('deckflag', { url: "#{origin}/app/#{key}/settings#plan" })|md(inlineOnly=true) }}</p>
 {% endif %}
 
 {# Without a key the switch would say that the chat is on, and it isn't. #}
