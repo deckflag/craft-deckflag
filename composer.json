@@ -4,16 +4,16 @@
   "type": "craft-plugin",
   "keywords": ["craft", "cms", "craftcms", "craft-plugin", "live chat", "chat", "customer support"],
   "license": "MIT",
-  "homepage": "https://deckflag.com",
+  "homepage": "https://deckflag.com/?ref=craft",
   "authors": [
     {
       "name": "Deckflag",
-      "homepage": "https://deckflag.com"
+      "homepage": "https://deckflag.com/?ref=craft"
     }
   ],
   "support": {
     "email": "hello@deckflag.com",
-    "docs": "https://deckflag.com/docs/craft-cms"
+    "docs": "https://deckflag.com/docs/craft-cms?ref=craft"
   },
   "require": {
     "php": "^8.2",
