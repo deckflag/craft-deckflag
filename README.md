@@ -2,7 +2,7 @@
 
 Adds the [Deckflag](https://deckflag.com) live chat to your site. Visitors write in the chat, and people on your team answer from a Telegram group. Every answer comes from a person.
 
-The plugin is free. The chat is a paid service: $12 a month, or $120 if you pay by the year. One plan covers up to 10 sites and any number of people. The first month is free: you add a card at the end of the setup, and the first payment is taken when the month ends, unless you cancel before it. We don't sell in the United States and its territories yet.
+The plugin is free. The chat is a paid service: $12 a month, or $120 if you pay by the year. One plan covers up to 10 sites and any number of people. The first month is free: you add a card at the end of the setup, and the first payment is taken when the month ends, unless you cancel before it.
 
 Not affiliated with Craft CMS or Telegram.
 
